@@ -352,7 +352,8 @@ impl App {
         let Some((spot, r)) = place.and_then(|p| self.screens[n].spot(slot, p)).map(|(s, r)| (s.clone(), r)) else {
             // On an empty part of the bar the right button still means the bar's menu.
             if self.is_island(n, slot) && button == Button::Right {
-                self.open_menu(What::Menu(Menu::Bar), self.screens[n].m.id, x, y);
+                let from_apps = matches!(slot, Slot::Bar(Island::Apps));
+                self.open_menu(What::Menu(Menu::Bar { from_apps }), self.screens[n].m.id, x, y);
             } else {
                 self.set_field(self.home_field());
             }
@@ -441,7 +442,10 @@ impl App {
                             self.dirty |= topic::SEARCH;
                         }
                         let act = match (&spot.alt, slot) {
-                            (Act::None, _) if self.is_island(n, slot) => Act::Open(What::Menu(Menu::Bar)),
+                            (Act::None, _) if self.is_island(n, slot) => {
+                                let from_apps = matches!(slot, Slot::Bar(Island::Apps));
+                                Act::Open(What::Menu(Menu::Bar { from_apps }))
+                            }
                             (Act::TrayMenu(i), _) if win::held(VK_SHIFT) => {
                                 let Some(icon) = self.st.tray.get(*i) else { return };
                                 let pid = smooth_platform::tray::owner_pid(icon);

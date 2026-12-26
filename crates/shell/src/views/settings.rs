@@ -247,6 +247,8 @@ fn rows(l: &mut List, p: Page) {
             }
             l.section(tr("Pill"));
             l.toggle(tr("Greeting"), tr("Shows a greeting and your name in the pill"), cfg.bar.greeting, |c| c.bar.greeting ^= true);
+            l.section(tr("Menu"));
+            l.toggle(tr("Quit in the menu of the bar"), tr("Without it, end Smooth with --quit"), cfg.bar.show_quit, |c| c.bar.show_quit ^= true);
             l.section(tr("Islands"));
             l.note(tr("Drag islands along the bar to arrange them."));
             l.button(tr("Tray icons"), "", tr("Choose"), Act::Open(What::Quick(Quick::Tray)));

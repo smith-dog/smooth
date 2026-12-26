@@ -504,3 +504,5 @@ They wait in the pill for a moment, to be dragged where you need them = Czekają
 Hibernate = Hibernacja
 Greeting = Powitanie
 Shows a greeting and your name in the pill = Pokazuje powitanie i Twoje imię w pigułce
+Quit in the menu of the bar = Zakończ w menu paska
+Without it, end Smooth with --quit = Bez niego zakończ Smooth przez --quit

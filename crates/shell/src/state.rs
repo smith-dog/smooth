@@ -64,7 +64,8 @@ pub enum Menu {
     /// Asks first: many uninstallers do not.
     Uninstall(String),
     File(String),
-    Bar,
+    /// `from_apps`: opened from the apps island, which never offers Quit.
+    Bar { from_apps: bool },
     Power,
     Stash(u64),
     /// A program that may have nothing but its icon in the notification area.

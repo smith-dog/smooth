@@ -504,3 +504,5 @@ They wait in the pill for a moment, to be dragged where you need them = 它们�
 Hibernate = 休眠
 Greeting = 问候语
 Shows a greeting and your name in the pill = 在胶囊里显示问候语和你的名字
+Quit in the menu of the bar = 栏菜单里的“退出”
+Without it, end Smooth with --quit = 关掉后只能用 --quit 退出 Smooth
