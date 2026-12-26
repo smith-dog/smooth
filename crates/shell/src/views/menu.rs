@@ -100,14 +100,21 @@ fn items(st: &State, monitor: isize, m: &Menu) -> Vec<Option<Item>> {
             ]);
             v
         }
-        Menu::Power => vec![
-            i(g::LOCK, tr("Lock"), Act::Session(Session::Lock)),
-            i(g::MOON, tr("Sleep"), Act::Session(Session::Sleep)),
-            i(g::SIGN_OUT, tr("Sign out"), Act::Session(Session::SignOut)),
-            None,
-            i(g::RESTART, tr("Restart"), Act::Session(Session::Restart)),
-            i(g::POWER, tr("Shut down"), Act::Session(Session::ShutDown)),
-        ],
+        Menu::Power => {
+            let mut v = vec![
+                i(g::LOCK, tr("Lock"), Act::Session(Session::Lock)),
+                i(g::MOON, tr("Sleep"), Act::Session(Session::Sleep)),
+            ];
+            // Windows hides hibernate while it is switched off.
+            if smooth_platform::util::session::hibernate_allowed() {
+                v.push(i(g::DISK, tr("Hibernate"), Act::Session(Session::Hibernate)));
+            }
+            v.push(i(g::SIGN_OUT, tr("Sign out"), Act::Session(Session::SignOut)));
+            v.push(None);
+            v.push(i(g::RESTART, tr("Restart"), Act::Session(Session::Restart)));
+            v.push(i(g::POWER, tr("Shut down"), Act::Session(Session::ShutDown)));
+            v
+        }
         Menu::Tray(pid, key) => {
             let (glyph, label) = if st.cfg.bar.tray_pins.contains(key) { (g::UNPIN, tr("Unpin from the bar")) } else { (g::PIN, tr("Pin to the bar")) };
             let mut rows = vec![i(glyph, label, super::quick::toggle_pin(key.clone()))];

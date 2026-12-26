@@ -302,7 +302,7 @@ pub fn user_name() -> String {
 }
 
 pub mod session {
-    //! Lock, sleep, sign out, restart, shut down.
+    //! Lock, sleep, hibernate, sign out, restart, shut down.
     use windows::core::*;
     use windows::Win32::Foundation::*;
     use windows::Win32::Security::*;
@@ -335,6 +335,15 @@ pub mod session {
     pub fn sleep() {
         let _ = allow();
         std::thread::spawn(|| unsafe { SetSuspendState(false, false, false) });
+    }
+    /// The same call as `sleep`, with its first argument set: the state goes to the disk.
+    pub fn hibernate() {
+        let _ = allow();
+        std::thread::spawn(|| unsafe { SetSuspendState(true, false, false) });
+    }
+    /// Windows hides hibernate while it is switched off, and so does the menu.
+    pub fn hibernate_allowed() -> bool {
+        unsafe { IsPwrHibernateAllowed() }
     }
     pub fn restart() {
         let _ = allow();
