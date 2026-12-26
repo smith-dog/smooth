@@ -502,3 +502,5 @@ Needs “Remember what I copy”, under Privacy = Wymaga „Zapamiętuj, co kopi
 Screenshots = Zrzuty ekranu
 They wait in the pill for a moment, to be dragged where you need them = Czekają chwilę w pigułce, by przeciągnąć je, gdzie trzeba
 Hibernate = Hibernacja
+Greeting = Powitanie
+Shows a greeting and your name in the pill = Pokazuje powitanie i Twoje imię w pigułce

@@ -552,8 +552,10 @@ fn pill(f: &mut Flow, st: &State) {
         Pill::Idle => {
             f.gap(18.0);
             f.add(8.0, |ui, r| ui.p.circle(r.cx(), r.cy(), 3.5, c.accent));
-            f.gap(9.0);
-            f.text(&greeting(st), 13.5, 600, c.text);
+            if st.cfg.bar.greeting {
+                f.gap(9.0);
+                f.text(&greeting(st), 13.5, 600, c.text);
+            }
             f.gap(20.0);
         }
         Pill::Agents => {
