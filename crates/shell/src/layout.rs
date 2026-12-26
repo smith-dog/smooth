@@ -21,6 +21,8 @@ pub fn islands(st: &State, sh: &Shared, ctx: &mut Ctx, grown: Option<(Island, (f
     let mut items: Vec<_> = order.iter().map(|i| Item { kind: *i, w: if *i == Island::Apps { 0.0 } else { bar::size(st, sh, *ctx, *i).0 } }).collect();
     // Keep the user's position in the order even when all favourite apps are closed.
     items.retain(|i| i.kind != Island::Tray || i.w > 0.0);
+    // The pill takes no room while it has nothing to show, unless a panel grows out of it.
+    items.retain(|i| i.kind != Island::Pill || i.w > 0.0 || grown.is_some_and(|(owner, _)| owner == Island::Pill));
     // The apps take what the others leave.
     let n = st.tasks_on(ctx.monitor).len();
     loop {
